@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-density="comfortable">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="color-scheme" content="light" />
+    <title>IntelliQuery — AI Query Resolution</title>
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("intelliquery_theme");
+          var density = localStorage.getItem("intelliquery_density");
+          var root = document.documentElement;
+          var meta = document.querySelector('meta[name="color-scheme"]');
+
+          if (theme === "dark" || theme === "light" || theme === "system") {
+            root.dataset.theme = theme;
+            if (meta) {
+              meta.content = theme === "system" ? "light dark" : theme;
+            }
+          } else {
+            root.dataset.theme = "light";
+            if (meta) meta.content = "light";
+          }
+
+          if (density === "compact" || density === "comfortable") {
+            root.dataset.density = density;
+          } else {
+            root.dataset.density = "comfortable";
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
